@@ -1,4 +1,4 @@
-# Publishes the static download page in /web to GitHub Pages.
+# Builds the download page in /web (React + Vite) and publishes it to GitHub Pages.
 # One-time setup: repository Settings → Pages → Source: "GitHub Actions".
 name: Pages
 
@@ -26,17 +26,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Links in the page use a __REPO__ placeholder so forks work without edits.
-      - name: Fill in repository links
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      # The page is a React + Vite app. VITE_REPO fills in the GitHub links, so forks work without edits.
+      - name: Build the page
+        working-directory: web
+        env:
+          VITE_REPO: ${{ github.repository }}
         run: |
-          mkdir -p _site
-          cp -r web/. _site/
-          sed -i "s#__REPO__#${GITHUB_REPOSITORY}#g" _site/index.html
-          ! grep -n "__REPO__" _site/index.html
+          npm ci
+          npm run build
+          ! grep -rn "__REPO__" dist
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: web/dist
       - id: deployment
         uses: actions/deploy-pages@v4

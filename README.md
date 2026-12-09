@@ -5,7 +5,7 @@
 An ad-free, offline document scanner for Android, in English and Filipino. It needs no account, adds no watermark and asks for one permission (Camera). The app has no internet permission at all: page detection and text recognition run on the phone using open-source models.
 
 - `android/`: the app (Kotlin, Jetpack Compose + Material 3, CameraX, ONNX Runtime; minSdk 24)
-- `web/`: the static download page (deployed to GitHub Pages)
+- `web/`: the download page (React + Vite + Tailwind + shadcn/ui; deployed to GitHub Pages). `cd web && npm install && npm run dev` to work on it
 
 ## Features
 - A short welcome tour, big buttons and plain words for first-time users
@@ -48,7 +48,7 @@ Release builds are signed when the `PLAINPAGE_KEYSTORE`, `PLAINPAGE_STORE_PASSWO
 2. Push a tag: `git tag v1.0.0 && git push origin v1.0.0`.
 3. `.github/workflows/release.yml` builds the app and attaches `Plainpage.apk` (arm64), `Plainpage-32bit.apk`, `Plainpage-x86_64.apk` and `SHA256SUMS.txt`.
 
-For the download page, set Settings → Pages → Source to "GitHub Actions". `pages.yml` publishes `web/` and fills in the `__REPO__` link placeholders.
+For the download page, set Settings → Pages → Source to "GitHub Actions". `pages.yml` builds `web/` with the repository name filled into the links and publishes it.
 
 ## Translations
 English is in `res/values/strings.xml`, Filipino in `res/values-fil/strings.xml`. **The Filipino copy is a first draft and needs review by a native speaker before release.** To add a language, copy `values-fil`, translate it and add the locale to `res/xml/locales_config.xml`.

@@ -1,0 +1,542 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/fraunces/opsz.css";
+@import "@fontsource-variable/fraunces/opsz-italic.css";
+@import "@fontsource-variable/caveat";
+
+/* Plainpage "scanner's desk": ink-blue and marker-yellow brand colours on graph paper, with
+   paper cards, tape, hard ink shadows and short marker notes. Dark mode is a desk at night:
+   navy desk, paper cards dimmed as if under a lamp. Follows the system light/dark setting. */
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-serif: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
+  --font-hand: "Caveat Variable", "Segoe Print", "Bradley Hand", cursive;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand extras */
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-marker: var(--marker);
+  --color-marker-soft: var(--marker-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-line: var(--line);
+  --color-tape: var(--tape);
+  --color-scan: #7c9cff;
+  --color-steady: #4ade80;
+  --color-night: #080b16;
+  --color-night-2: #10142a;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-marquee: marquee 40s linear infinite;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  --background: #f8f9fb;
+  --foreground: #161b2e;
+  --card: #ffffff;
+  --card-foreground: #161b2e;
+  --popover: #ffffff;
+  --popover-foreground: #161b2e;
+  --primary: #2747c7;
+  --primary-foreground: #ffffff;
+  --secondary: #eef1f7;
+  --secondary-foreground: #161b2e;
+  --muted: #eef1f7;
+  --muted-foreground: #565e72;
+  --accent: #e7ebfb;
+  --accent-foreground: #14246b;
+  --destructive: #b3261e;
+  --border: #e2e6ef;
+  --input: #c3c9d6;
+  --ring: #2747c7;
+
+  --paper: #f8f9fb;
+  --paper-2: #eef1f7;
+  --ink: #2747c7;
+  --ink-soft: #e7ebfb;
+  --marker: #f2c14e;
+  --marker-soft: #fbebc2;
+  --success: #1f7a4d;
+  --success-soft: #ddf1e6;
+
+  /* Desk extras */
+  --line: #161b2e; /* hard shadows and card outlines */
+  --grid: rgb(39 71 199 / 0.075); /* graph-paper lines */
+  --tape: rgb(242 193 78 / 0.62);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0c0f1a;
+    --foreground: #e9ecf5;
+    --card: #141828;
+    --card-foreground: #e9ecf5;
+    --popover: #141828;
+    --popover-foreground: #e9ecf5;
+    --primary: #8fa4f5;
+    --primary-foreground: #0d1640;
+    --secondary: #1b2034;
+    --secondary-foreground: #e9ecf5;
+    --muted: #1b2034;
+    --muted-foreground: #a2aac0;
+    --accent: #1f2850;
+    --accent-foreground: #dce2fa;
+    --destructive: #f2b8b0;
+    --border: #252b42;
+    --input: #3a4260;
+    --ring: #8fa4f5;
+
+    --paper: #0c0f1a;
+    --paper-2: #121627;
+    --ink: #8fa4f5;
+    --ink-soft: #1f2850;
+    --marker: #e9c36a;
+    --marker-soft: #3a3320;
+    --success: #8fd1a8;
+    --success-soft: #1f3328;
+
+    --line: #000000;
+    --grid: rgb(143 164 245 / 0.07);
+    --tape: rgb(233 195 106 / 0.7);
+
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    font-optical-sizing: auto;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--marker-soft);
+    color: var(--foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Marker highlight: a hand-drawn swipe of yellow behind the words. */
+.marker {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0.2em,
+    var(--marker-soft) 0.35em,
+    var(--marker-soft) calc(100% - 0.35em),
+    transparent calc(100% - 0.2em)
+  );
+  background-repeat: no-repeat;
+  background-size: 0% 0.42em;
+  background-position: 0 88%;
+  padding: 0 0.06em;
+  animation: marker-in 0.9s 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+/* On dark backgrounds a translucent yellow turns olive, so draw a solid marker stroke instead. */
+@media (prefers-color-scheme: dark) {
+  .marker {
+    background-image: linear-gradient(var(--marker), var(--marker));
+    background-position: 0 92%;
+    background-size: 0% 0.09em;
+    animation-name: marker-in-dark;
+  }
+}
+@keyframes marker-in-dark {
+  to {
+    background-size: 100% 0.09em;
+  }
+}
+@keyframes marker-in {
+  to {
+    background-size: 100% 0.42em;
+  }
+}
+
+/* Faint paper grain behind the whole page. */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ruled-paper backdrop for the hero. */
+.ruled {
+  background-image:
+    linear-gradient(to right, transparent 0 calc(3.5rem - 1px), color-mix(in oklab, #d9534f 35%, transparent) calc(3.5rem - 1px) 3.5rem, transparent 3.5rem),
+    repeating-linear-gradient(to bottom, transparent 0 31px, color-mix(in oklab, var(--ink) 9%, transparent) 31px 32px);
+}
+
+/* Scroll reveal (toggled by useReveal). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(var(--r, 0deg));
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Phone scan loop (hero): outline searches, locks green, ring fills, flash, page saved. */
+.scan-outline {
+  animation: scan-outline 6s infinite;
+}
+.scan-fill {
+  animation: scan-fill 6s infinite;
+}
+.scan-ring {
+  stroke-dasharray: 189;
+  animation: scan-ring 6s infinite;
+}
+.scan-flash {
+  animation: scan-flash 6s infinite;
+}
+.scan-chip-search {
+  animation: chip-search 6s infinite;
+}
+.scan-chip-hold {
+  animation: chip-hold 6s infinite;
+}
+.scan-saved {
+  animation: scan-saved 6s infinite;
+}
+.scan-doc {
+  animation: scan-doc 6s infinite;
+  transform-origin: 160px 280px;
+}
+@keyframes scan-outline {
+  0%,
+  28% {
+    stroke: #7c9cff;
+  }
+  34%,
+  70% {
+    stroke: #4ade80;
+  }
+  76%,
+  100% {
+    stroke: #4ade80;
+    opacity: 0;
+  }
+}
+@keyframes scan-fill {
+  0%,
+  28% {
+    fill: rgb(124 156 255 / 0.1);
+  }
+  34%,
+  70% {
+    fill: rgb(74 222 128 / 0.16);
+  }
+  76%,
+  100% {
+    fill: transparent;
+  }
+}
+@keyframes scan-ring {
+  0%,
+  32% {
+    stroke-dashoffset: 189;
+    opacity: 1;
+  }
+  66% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  80%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@keyframes scan-flash {
+  0%,
+  67% {
+    opacity: 0;
+  }
+  69% {
+    opacity: 0.85;
+  }
+  76%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes chip-search {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  33%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes chip-hold {
+  0%,
+  30% {
+    opacity: 0;
+  }
+  33%,
+  68% {
+    opacity: 1;
+  }
+  71%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes scan-saved {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  80%,
+  96% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes scan-doc {
+  0%,
+  72% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  80%,
+  96% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.scan-border {
+  animation: scan-border 4s infinite;
+}
+@keyframes scan-border {
+  0%,
+  40% {
+    border-color: #7c9cff;
+    box-shadow: 0 0 0 9999px rgb(124 156 255 / 0);
+  }
+  50%,
+  85% {
+    border-color: #4ade80;
+    background: rgb(74 222 128 / 0.12);
+  }
+  100% {
+    border-color: #7c9cff;
+  }
+}
+
+/* ─── Scanner's desk ──────────────────────────────────────────────────────────── */
+@layer components {
+
+/* Graph paper and notebook backgrounds. */
+.graph {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.notebook {
+  background-color: var(--card);
+  background-image:
+    linear-gradient(90deg, transparent 2.75rem, rgb(217 83 79 / 0.5) 2.75rem, rgb(217 83 79 / 0.5) calc(2.75rem + 2px), transparent calc(2.75rem + 2px));
+}
+
+/* A sheet of paper: keeps paper colours in both modes (dimmed at night, as if under a lamp).
+   Re-scopes the theme tokens, so Tailwind colour utilities inside it read paper values. */
+.paper {
+  --card: #ffffff;
+  --card-foreground: #161b2e;
+  --foreground: #161b2e;
+  --muted-foreground: #565e72;
+  --secondary: #eef1f7;
+  --muted: #eef1f7;
+  --border: #d9deea;
+  --primary: #2747c7;
+  --primary-foreground: #ffffff;
+  --accent: #e7ebfb;
+  --accent-foreground: #14246b;
+  --ink: #2747c7;
+  --marker: #f2c14e;
+  --marker-soft: #fbebc2;
+  --success: #1f7a4d;
+  --success-soft: #ddf1e6;
+  --background: #f8f9fb;
+  background-color: var(--card);
+  color: var(--foreground);
+}
+@media (prefers-color-scheme: dark) {
+  .paper {
+    --card: #e3e7f0;
+    --secondary: #d6dce8;
+    --muted: #d6dce8;
+    --border: #bfc7d6;
+    --accent: #cdd6f5;
+    --success-soft: #c9e7d5;
+    --marker-soft: #f1dfa8;
+    --background: #dde2ec;
+    --muted-foreground: #4b5368;
+  }
+}
+
+/* Hard ink outline + offset shadow. */
+.ink {
+  border: 2px solid var(--line);
+  box-shadow: 4px 4px 0 var(--line);
+}
+.ink-sm {
+  border: 2px solid var(--line);
+  box-shadow: 3px 3px 0 var(--line);
+}
+.ink-lift {
+  transition:
+    transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ink-lift:hover {
+  transform: translate(-2px, -2px) rotate(0deg) !important;
+  box-shadow: 7px 7px 0 var(--line);
+}
+/* For clipped shapes (torn edges), where box-shadow would be cut off. */
+.ink-drop {
+  filter: drop-shadow(4px 4px 0 var(--line));
+}
+
+/* Sticker: a white die-cut outline around any shape, then the ink shadow. */
+.sticker {
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)
+    drop-shadow(5px 5px 0 var(--line));
+}
+
+/* Masking tape. Put it inside a relative parent. */
+.tape {
+  position: absolute;
+  z-index: 2;
+  width: 5.5rem;
+  height: 1.6rem;
+  background: var(--tape);
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 96% 55%, 100% 80%, 97% 100%, 2% 96%, 0 70%, 4% 45%, 0 20%);
+  pointer-events: none;
+}
+
+/* Handwriting: short marker notes only. */
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+/* Marker strokes that draw themselves when .is-in is added (by the reveal observer). */
+.draw path,
+.draw ellipse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.is-in .draw path,
+.is-in .draw ellipse,
+.draw.is-in path,
+.draw.on path {
+  animation: draw 0.9s 0.25s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+}
