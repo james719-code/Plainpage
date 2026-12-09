@@ -1,5 +1,6 @@
 package com.james.plainpage.ocr
 
+import com.james.plainpage.BackgroundWork
 import ai.onnxruntime.OnnxTensor
 import ai.onnxruntime.OrtEnvironment
 import ai.onnxruntime.OrtSession
@@ -36,8 +37,10 @@ class OcrEngine(private val context: Context) {
 
     val available: Boolean get() = det != null && rec != null
 
+    // Opened below normal priority: the worker threads ONNX Runtime starts for the session keep
+    // it, so text recognition never outranks the screen (see BackgroundWork).
     private fun load(path: String): OrtSession? = runCatching {
-        com.james.plainpage.ml.Ort.openSession(context, path, threads = 2)
+        BackgroundWork.lowered { com.james.plainpage.ml.Ort.openSession(context, path, threads = 2) }
     }.onFailure { Log.w(TAG, "OCR model $path unavailable", it) }.getOrNull()
 
     /**
@@ -202,7 +205,7 @@ class OcrEngine(private val context: Context) {
         /** Lines read at once by [recognize]. Settable only to compare timings. */
         @androidx.annotation.VisibleForTesting internal var lineWorkers = 2
         /** Side work: loading the second model, reading every other line. */
-        private val side = java.util.concurrent.Executors.newCachedThreadPool { r -> Thread(r, "ocr").apply { isDaemon = true } }
+        private val side = java.util.concurrent.Executors.newCachedThreadPool(BackgroundWork.threads("ocr"))
         private const val TAG = "OcrEngine"
         private const val DET_MAX_SIDE = 960
         private const val REC_HEIGHT = 48

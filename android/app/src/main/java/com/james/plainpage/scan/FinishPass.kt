@@ -2,6 +2,7 @@ package com.james.plainpage.scan
 
 import android.graphics.Bitmap
 import android.util.Log
+import com.james.plainpage.BackgroundWork
 import com.james.plainpage.scan.core.FilterType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -36,7 +37,8 @@ object FinishPass {
             }
             // The filter's row bands go to a pool of their own with a thread per core. On a phone
             // the filter is the longer of the two; once the straighten decision is done, it gets
-            // the whole CPU (measured on an 8-core phone: 8 threads beat 3, 4 and 6).
+            // the whole CPU (measured on an 8-core phone: 8 threads beat 3, 4 and 6). Its threads
+            // run below normal priority, so the crop screen still draws smoothly meanwhile.
             val filtered = async(Dispatchers.Default) { filterPool.submit<Bitmap> { ScanPipeline.filterCopy(flat, type) }.get() }
             val d = decided.await()
             val f = filtered.await()
@@ -50,5 +52,5 @@ object FinishPass {
 
     private const val TAG = "FinishPass"
     @androidx.annotation.VisibleForTesting
-    internal var filterPool = ForkJoinPool(max(1, Runtime.getRuntime().availableProcessors()))
+    internal var filterPool: ForkJoinPool = BackgroundWork.forkJoinPool(max(1, Runtime.getRuntime().availableProcessors()))
 }

@@ -105,6 +105,12 @@ class FinishProfile {
             line("FINISH PASS (enhanced + straighten together): $pass ms · output ${hash(r)}")
             r.recycle()
 
+            // Text recognition, as the app runs it.
+            val ocrIn = ScanPipeline.ocrFromFlat(flat, d.skew, d.bend)
+            val (tOcr, words) = time(3) { ocr.recognize(ocrIn) }
+            line("OCR one page: $tOcr ms · ${words?.words?.size} words")
+            ocrIn.recycle()
+
             if (loopSeconds > 0 && src !== photo) {
                 line("looping for ${loopSeconds}s")
                 val end = SystemClock.elapsedRealtime() + loopSeconds * 1000L

@@ -16,11 +16,13 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -53,7 +55,8 @@ class DocumentRepository(
     private val mutex = Mutex()
     /** Renders run one at a time, in order, so a later edit can never be overwritten by an earlier one. */
     private val renderLock = Mutex()
-    private val ocrDispatcher = Dispatchers.Default.limitedParallelism(1)
+    /** Pages are read one at a time on a thread of their own, below the screen's priority (see BackgroundWork). */
+    private val ocrDispatcher = java.util.concurrent.Executors.newSingleThreadExecutor(com.james.plainpage.BackgroundWork.threads("ocr-queue")).asCoroutineDispatcher()
     private val straightener = AutoStraightener(ocr)
 
     /**
@@ -419,8 +422,24 @@ class DocumentRepository(
         return ScanPipeline.ocrImage(src, page.quad, page.rotation, page.skew, page.bend).also { src.recycle() }
     }
 
+    /**
+     * Screens that need the CPU while they are open (the camera with its live outline and preview,
+     * the crop screen with the early render running) hold OCR back; queued pages are read as soon
+     * as the last hold is released. A phone trace showed background OCR taking about two cores from
+     * the camera preview after every Keep, which made the screen stutter.
+     */
+    private val ocrHolds = MutableStateFlow(0)
+
+    /** Holds OCR back until the returned function is called (calling it again does nothing). */
+    fun holdOcr(): () -> Unit {
+        ocrHolds.update { it + 1 }
+        val released = AtomicBoolean(false)
+        return { if (released.compareAndSet(false, true)) ocrHolds.update { it - 1 } }
+    }
+
     private fun enqueueOcr(docId: String, pageId: String) {
         scope.launch(ocrDispatcher) {
+            ocrHolds.first { it == 0 }
             var page = doc(docId)?.pages?.firstOrNull { it.id == pageId } ?: return@launch
             if (page.ocrState != OcrState.PENDING) return@launch
             if (!page.straightened) page = autoStraighten(docId, page) ?: return@launch

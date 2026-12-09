@@ -126,6 +126,7 @@ import com.james.plainpage.ui.ImportProgress
 import com.james.plainpage.ui.ImportState
 import com.james.plainpage.ui.ScanActions
 import com.james.plainpage.ui.Screen
+import com.james.plainpage.ui.components.HoldOcrWhileVisible
 import com.james.plainpage.ui.components.AppIcons
 import com.james.plainpage.ui.components.CameraIllustration
 import com.james.plainpage.ui.components.DarkSystemBars
@@ -151,6 +152,7 @@ private data class LiveFrame(val quad: Quad?, val aspect: Float, val time: Long,
 @Composable
 fun CameraScreen(initialDocId: String?) {
     val c = LocalContainer.current
+    HoldOcrWhileVisible()
     val nav = LocalNavigator.current
     val context = LocalContext.current
     val settings by c.settings.state.collectAsState()

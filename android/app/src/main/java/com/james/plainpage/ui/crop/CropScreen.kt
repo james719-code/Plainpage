@@ -61,6 +61,7 @@ import com.james.plainpage.scan.core.Quad
 import com.james.plainpage.ui.LocalContainer
 import com.james.plainpage.ui.LocalNavigator
 import com.james.plainpage.ui.Screen
+import com.james.plainpage.ui.components.HoldOcrWhileVisible
 import com.james.plainpage.ui.components.AppIcons
 import com.james.plainpage.ui.camera.SHOT_SIDE
 import com.james.plainpage.ui.components.BitmapCache
@@ -85,6 +86,7 @@ private val Invalid = Color(0xFFFF6B5E)
 @Composable
 fun CropScreen(docId: String, pageId: String, fromCapture: Boolean) {
     val c = LocalContainer.current
+    HoldOcrWhileVisible()
     val nav = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val haptics = rememberHaptics()

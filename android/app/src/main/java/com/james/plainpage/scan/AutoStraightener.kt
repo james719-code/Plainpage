@@ -105,6 +105,6 @@ class AutoStraightener(private val ocr: OcrEngine) {
         private const val EARLY_MAX_SKEW = 3f
 
         /** Side work (early upright check, curl measurement); not the shared pool the filters fill. */
-        private val pool = Executors.newCachedThreadPool { r -> Thread(r, "straighten").apply { isDaemon = true } }
+        private val pool = Executors.newCachedThreadPool(com.james.plainpage.BackgroundWork.threads("straighten"))
     }
 }
