@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scans are private: no cloud backup; a direct device-to-device transfer may carry them. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="docs/" />
+        <exclude domain="file" path="trash/" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="file" path="docs/" />
+        <include domain="sharedpref" path="." />
+    </device-transfer>
+</data-extraction-rules>

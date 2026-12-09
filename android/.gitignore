@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Downloaded by scripts/fetch_models.sh
+/app/src/main/assets/models/*.onnx
+# ...except the int8 models made from them, which are committed (see scripts/quantize/README.md)
+!/app/src/main/assets/models/*_int8.onnx
+# Quantisation work files: original models, generated test images, outputs
+/scripts/quantize/originals/
+/scripts/quantize/data/
+/scripts/quantize/out/
+/scripts/quantize/venv/

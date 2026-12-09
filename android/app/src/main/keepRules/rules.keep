@@ -1,0 +1,6 @@
+# R8 keep rules for Plainpage. AGP passes every file in src/main/keepRules to R8.
+# See https://d.android.com/r/tools/r8/keep-rules
+
+# ONNX Runtime's native code finds its Java classes, fields and methods by name over JNI,
+# and its own consumer rules cover only the telemetry classes.
+-keep class ai.onnxruntime.** { *; }

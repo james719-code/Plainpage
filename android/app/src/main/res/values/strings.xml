@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Brand -->
+    <string name="app_name" translatable="false">Plainpage</string>
+    <string name="brand_tagline">Clean scans. No ads. Nothing leaves your phone.</string>
+
+    <!-- Common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_import_photos">Import photos</string>
+    <string name="action_more">More options</string>
+    <string name="action_open">Open</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_scan">Scan</string>
+    <string name="action_share">Share</string>
+    <string name="action_share_pdf">Share as PDF</string>
+    <string name="action_undo">Undo</string>
+    <string name="toggle_on">on</string>
+    <string name="toggle_off">off</string>
+
+    <plurals name="page_count">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <string name="page_n">Page %d</string>
+
+    <!-- Welcome tour -->
+    <string name="welcome_1_title">Point at a page. It snaps by itself.</string>
+    <string name="welcome_1_body">Hold your phone over any paper. Plainpage finds the edges and takes the photo when it is steady.</string>
+    <string name="welcome_2_title">Private by design</string>
+    <string name="welcome_2_body">The app has no internet permission at all. No ads, no account, no tracking. Your scans stay on this phone.</string>
+    <string name="welcome_3_title">Find any word later</string>
+    <string name="welcome_3_body">Text is read on your phone, so you can search your scans and copy text out of them.</string>
+    <string name="welcome_skip">Skip</string>
+    <string name="welcome_next">Next</string>
+    <string name="welcome_start">Start scanning</string>
+    <string name="welcome_camera_note">Plainpage will ask to use your camera. It is only used to photograph pages.</string>
+    <string name="welcome_page_of">Page %1$d of %2$d</string>
+
+    <!-- Library -->
+    <string name="lib_subtitle">Your scans, kept on this phone</string>
+    <string name="lib_search_hint">Search titles and text</string>
+    <string name="lib_clear_search">Clear search</string>
+    <string name="sort_recent">Recent</string>
+    <string name="sort_name">Name</string>
+    <string name="lib_sort_label">Change sort order</string>
+    <plurals name="lib_doc_count">
+        <item quantity="one">%d document</item>
+        <item quantity="other">%d documents</item>
+    </plurals>
+    <plurals name="lib_found_count">
+        <item quantity="one">%d found</item>
+        <item quantity="other">%d found</item>
+    </plurals>
+    <string name="lib_empty_title">Nothing scanned yet</string>
+    <string name="lib_empty_body">Scan paper with your camera or import photos. Everything stays on this phone.</string>
+    <string name="lib_scan_first">Scan your first page</string>
+    <string name="lib_nothing_title">Nothing found</string>
+    <string name="lib_nothing_body">No title or scanned text matches “%1$s”.</string>
+    <string name="lib_importing">Importing and straightening pages…</string>
+    <string name="import_detail">Finding the page, turning it upright and cleaning it up</string>
+    <string name="import_page_of">Page %1$d of %2$d</string>
+    <string name="lib_preparing_pdfs">Preparing PDF…</string>
+    <plurals name="lib_selected">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <string name="lib_clear_selection">Stop selecting</string>
+    <string name="lib_select_all">Select all</string>
+    <string name="lib_select">Select</string>
+    <string name="lib_toggle_select">Select or unselect</string>
+    <string name="lib_open_doc">Open</string>
+    <string name="lib_state_selected">Selected</string>
+    <string name="lib_share_doc">Share “%1$s” as PDF</string>
+    <string name="lib_more_for">More options for “%1$s”</string>
+    <plurals name="lib_delete_many_title">
+        <item quantity="one">Delete %d document?</item>
+        <item quantity="other">Delete %d documents?</item>
+    </plurals>
+    <string name="lib_delete_many_body">They will be removed from this phone. This cannot be undone.</string>
+
+    <!-- Camera -->
+    <string name="cam_title">Scan</string>
+    <plurals name="cam_title_count">
+        <item quantity="one">%d page scanned</item>
+        <item quantity="other">%d pages scanned</item>
+    </plurals>
+    <string name="cam_close">Close camera</string>
+    <string name="cam_light">Light</string>
+    <string name="cam_auto">Auto</string>
+    <string name="cam_import">Import</string>
+    <string name="cam_done">Done</string>
+    <plurals name="cam_done_label">
+        <item quantity="one">Done, %d page</item>
+        <item quantity="other">Done, %d pages</item>
+    </plurals>
+    <string name="cam_take_photo">Take photo</string>
+    <string name="cam_mode_single">Single</string>
+    <string name="cam_mode_batch">Batch</string>
+    <string name="cam_status_capturing">Taking the photo…</string>
+    <string name="cam_status_manual">Tap the shutter. The page is found after.</string>
+    <string name="cam_status_looking">Looking for a page…</string>
+    <string name="cam_status_found_tap">Page found. Tap the shutter.</string>
+    <string name="cam_status_hold">Hold steady…</string>
+    <string name="cam_status_found">Page found</string>
+    <string name="cam_tip_title">Let the camera do the work</string>
+    <string name="cam_tip_body">Hold the phone above the page. Keep it steady and it takes the photo for you.</string>
+    <string name="cam_tip_ok">Got it</string>
+    <string name="cam_progress_photo">Taking the photo…</string>
+    <string name="cam_progress_photo_detail">Hold still for a moment</string>
+    <string name="cam_progress_edges">Finding the page…</string>
+    <string name="cam_progress_edges_detail">Looking for the four corners of the paper</string>
+    <string name="cam_unavailable">The camera could not start. Close other camera apps and try again.</string>
+    <string name="cam_read_failed">Could not read the photo. Please try again.</string>
+    <string name="cam_capture_failed">Could not take the photo. Please try again.</string>
+    <string name="cam_perm_title">Allow the camera to scan</string>
+    <string name="cam_perm_body">Plainpage uses the camera only to photograph pages. Nothing is uploaded.</string>
+    <string name="cam_perm_body_settings">Turn on the camera for Plainpage in your phone’s settings. Photos never leave your phone.</string>
+    <string name="cam_perm_allow">Allow camera</string>
+    <string name="cam_perm_open_settings">Open settings</string>
+    <string name="cam_perm_import">Import photos instead</string>
+
+    <!-- Scan steps -->
+    <string name="step_capture">Take photo</string>
+    <string name="step_edges">Find page</string>
+    <string name="step_adjust">Adjust</string>
+    <string name="step_process">Clean up</string>
+
+    <!-- Crop -->
+    <string name="crop_title">Adjust the corners</string>
+    <string name="crop_hint">Drag a circle to the edge of the paper</string>
+    <string name="crop_auto">Auto</string>
+    <string name="crop_finding">Finding…</string>
+    <string name="crop_full">Whole photo</string>
+    <string name="crop_reset">Reset</string>
+    <string name="crop_retake">Retake</string>
+    <string name="crop_keep">Keep scan</string>
+    <string name="crop_apply">Apply</string>
+    <string name="crop_processing">Cleaning up the page…</string>
+    <string name="crop_processing_detail">Flattening, turning it upright, removing shadows and sharpening the text</string>
+
+    <!-- Document -->
+    <string name="doc_add_pages">Add pages</string>
+    <string name="doc_copy_all">Copy all text</string>
+    <string name="doc_delete">Delete document</string>
+    <string name="doc_delete_title">Delete document?</string>
+    <plurals name="doc_delete_body">
+        <item quantity="one">“%1$s” and its %2$d page will be removed from this phone. This cannot be undone.</item>
+        <item quantity="other">“%1$s” and its %2$d pages will be removed from this phone. This cannot be undone.</item>
+    </plurals>
+    <string name="doc_rename_title">Rename document</string>
+    <string name="doc_empty_title">No pages</string>
+    <string name="doc_empty_body">Add pages with the camera or from your photos.</string>
+    <string name="doc_export">Export</string>
+    <string name="doc_open_page">Open page %d</string>
+    <string name="doc_page_deleted">Page deleted</string>
+    <string name="doc_reorder_hint">Touch and hold a page, then drag to reorder</string>
+    <plurals name="doc_reading_text">
+        <item quantity="one">Reading text · %d left</item>
+        <item quantity="other">Reading text · %d left</item>
+    </plurals>
+    <string name="doc_text_ready">Text ready</string>
+
+    <!-- Export -->
+    <string name="export_title">Export</string>
+    <string name="export_subtitle">No watermark, no account. Files are made on this phone.</string>
+    <string name="export_format">Format</string>
+    <string name="export_pdf">PDF</string>
+    <string name="export_jpg">Images</string>
+    <string name="export_page_size">Page size</string>
+    <string name="export_quality">Quality</string>
+    <string name="export_summary_pdf">PDF · %1$s · %2$s</string>
+    <plurals name="export_summary_jpg">
+        <item quantity="one">%d image</item>
+        <item quantity="other">%d images</item>
+    </plurals>
+    <string name="export_searchable">text is searchable</string>
+    <string name="export_jpg_where">Saved in your gallery under Pictures/Plainpage</string>
+    <string name="export_save">Save</string>
+    <string name="export_save_gallery">Save to Gallery</string>
+
+    <!-- Page -->
+    <string name="page_of">Page %1$d of %2$d</string>
+    <string name="page_previous">Previous page</string>
+    <string name="page_next">Next page</string>
+    <string name="page_move_earlier">Move earlier</string>
+    <string name="page_move_later">Move later</string>
+    <string name="page_crop">Crop</string>
+    <string name="page_rotate">Rotate</string>
+    <string name="page_text">Text</string>
+    <string name="page_save">Save</string>
+    <string name="page_processing">Processing…</string>
+    <string name="text_title">Text on this page</string>
+    <string name="text_subtitle">Read on your phone · Latin alphabet</string>
+    <string name="text_reading">Reading text…</string>
+    <string name="text_unavailable">Text recognition is not available on this device.</string>
+    <string name="text_none">No text found on this page.</string>
+    <string name="clip_label">Scanned text</string>
+
+    <!-- Filters -->
+    <string name="filter_original">Original</string>
+    <string name="filter_enhanced">Enhanced</string>
+    <string name="filter_bold">Bold</string>
+    <string name="filter_grayscale">Grayscale</string>
+    <string name="filter_bw">B&amp;W</string>
+    <string name="filter_original_detail">The photo as taken, flattened</string>
+    <string name="filter_enhanced_detail">Removes shadows, keeps colour, text looks natural (best for most pages)</string>
+    <string name="filter_bold_detail">Darker, heavier text, for faint print and pencil</string>
+    <string name="filter_grayscale_detail">Shades of grey, smaller files</string>
+    <string name="filter_bw_detail">Crisp black text on white, like a photocopy</string>
+
+    <!-- Sizes, quality, theme -->
+    <string name="size_fit">Fit</string>
+    <string name="size_a4">A4</string>
+    <string name="size_letter">Letter</string>
+    <string name="quality_full">Full</string>
+    <string name="quality_small">Smaller</string>
+    <string name="quality_full_detail">Sharpest pages, larger file</string>
+    <string name="quality_small_detail">Good for email and chat</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Messages -->
+    <plurals name="msg_saved_images">
+        <item quantity="one">Saved %1$d image to %2$s</item>
+        <item quantity="other">Saved %1$d images to %2$s</item>
+    </plurals>
+    <string name="msg_saved_file">Saved %1$s</string>
+    <string name="msg_gallery_failed">Could not save to the gallery</string>
+    <string name="msg_storage_needed">Storage access is needed to save images on this Android version</string>
+    <string name="msg_export_failed">Export failed. Please try again.</string>
+    <string name="msg_save_failed">Could not save the file</string>
+    <string name="msg_no_pdf_app">No app to open PDFs was found</string>
+    <string name="msg_text_copied">Text copied</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_scanning">Scanning</string>
+    <string name="settings_default_look">Default look</string>
+    <string name="settings_live">Live page outline</string>
+    <string name="settings_live_on">Outlines the page in the camera as you aim</string>
+    <string name="settings_live_off">Plain camera; the page is found after the photo</string>
+    <string name="settings_auto">Auto-capture</string>
+    <string name="settings_auto_detail">Takes the photo when the page is steady</string>
+    <string name="settings_straighten">Auto-straighten</string>
+    <string name="settings_straighten_detail">Turns sideways or upside-down pages and levels tilted text</string>
+    <string name="settings_batch">Batch mode</string>
+    <string name="settings_batch_detail">Keep scanning without checking each page</string>
+    <string name="settings_pdf">PDF</string>
+    <string name="settings_page_size">Page size</string>
+    <string name="settings_quality">Quality</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_language_detail">English or Filipino</string>
+    <string name="settings_language_follow">Follows your phone’s language</string>
+    <string name="settings_help">Help</string>
+    <string name="settings_tour">Show the welcome tour</string>
+    <string name="settings_tour_detail">A one-minute look at how Plainpage works</string>
+    <string name="settings_tip">Show the camera tip again</string>
+    <string name="settings_tip_detail">The “hold steady” hint on the camera screen</string>
+    <string name="settings_tip_done">The tip will show next time you scan</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_detail">Version %1$s · privacy · credits</string>
+
+    <!-- About -->
+    <string name="about_title_app">About Plainpage</string>
+    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_tag_offline">Works offline</string>
+    <string name="about_tag_open">Open source</string>
+    <string name="about_tag_ondevice">On this phone</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_promise_offline">No internet permission</string>
+    <string name="about_promise_offline_detail">The app cannot go online, so it cannot upload anything. Even a library’s built-in telemetry is removed.</string>
+    <string name="about_promise_ads">No ads, no account, no trackers</string>
+    <string name="about_promise_ads_detail">No sign-up, no watermark, nothing to pay.</string>
+    <string name="about_promise_camera">One permission: the camera</string>
+    <string name="about_promise_camera_detail">Used only to photograph pages.</string>
+    <string name="about_promise_ocr">Text is read on your phone</string>
+    <string name="about_promise_ocr_detail">Search and copy work without sending pages anywhere.</string>
+    <string name="about_models">On-device AI models</string>
+    <string name="about_models_intro">Three small open-source models do the smart parts. They run on your phone with ONNX Runtime and never see the internet.</string>
+    <string name="about_model_corners">Finds the four corners of the page</string>
+    <string name="about_model_lines">Finds the lines of text</string>
+    <string name="about_model_read">Reads the words</string>
+    <string name="about_inhouse">Built for Plainpage</string>
+    <string name="about_inhouse_intro">The rest is plain image processing written for this app, with no extra libraries.</string>
+    <string name="about_tech_flatten">Flattens the photo into a straight page</string>
+    <string name="about_tech_corners">Double-checks the corners against the paper’s edges</string>
+    <string name="about_tech_straighten">Turns sideways and upside-down pages upright</string>
+    <string name="about_tech_enhance">Removes shadows and evens out the paper</string>
+    <string name="about_tech_bw">Makes crisp black-and-white pages</string>
+    <string name="about_tech_steady">Keeps the live outline steady</string>
+    <string name="about_tech_pdf">Writes searchable PDFs</string>
+    <string name="about_libraries">Open-source software</string>
+    <string name="about_lib_onnx">Runs the AI models on the phone</string>
+    <string name="about_lib_compose">The app’s screens and controls</string>
+    <string name="about_lib_camerax">The camera</string>
+    <string name="about_lib_androidx">App building blocks and photo orientation</string>
+    <string name="about_lib_kotlin">Programming language</string>
+    <string name="about_read_licence">Read the licence</string>
+    <string name="about_footer">The corner and text-reading models are shrunk to 8-bit numbers (int8) so they run faster; nothing else about them is changed. All models are used under their licences. Thank you to everyone who builds open-source software.</string>
+</resources>

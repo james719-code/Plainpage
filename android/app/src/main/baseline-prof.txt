@@ -1,0 +1,15 @@
+# Baseline Profile: code ART compiles ahead of time on install (or at first launch via
+# profileinstaller), instead of interpreting it the first time it runs. Without it the first
+# scan after an install ran its filters about 3x slower than later ones.
+# https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure
+
+# Scan pipeline, filters, straightening, corner and text models: the work behind every page.
+HSPLcom/james/plainpage/scan/**;->**(**)**
+HSPLcom/james/plainpage/ocr/**;->**(**)**
+HSPLcom/james/plainpage/ml/**;->**(**)**
+# Storage, export and the app's screens: launch, library and the page flow.
+HSPLcom/james/plainpage/data/**;->**(**)**
+HSPLcom/james/plainpage/export/**;->**(**)**
+HSPLcom/james/plainpage/ui/**;->**(**)**
+HSPLcom/james/plainpage/*;->**(**)**
+Lcom/james/plainpage/**;

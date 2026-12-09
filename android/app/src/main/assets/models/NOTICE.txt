@@ -1,0 +1,20 @@
+Plainpage on-device models
+
+corner_int8.onnx
+  Derived from the DocAligner lcnet100 heatmap model by DocsaidLab
+  (https://github.com/DocsaidLab/DocAligner), Apache-2.0.
+  Changed by Plainpage: weights and activations quantised to 8-bit integers (ONNX Runtime static
+  QDQ quantisation, MinMax calibration on synthetic document photos). The network itself is unchanged.
+
+ocr_rec_int8.onnx
+  Derived from PaddleOCR PP-OCRv5 Latin mobile recognition model by PaddlePaddle
+  (https://github.com/PaddlePaddle/PaddleOCR), Apache-2.0.
+  Changed by Plainpage: converted to ONNX opset 13, and the convolution and matrix-multiply layers
+  quantised to 8-bit integers (ONNX Runtime static QDQ quantisation, MinMax calibration on synthetic
+  text lines). Other layers stay in floating point. The network itself is unchanged.
+
+ocr_det.onnx
+  PaddleOCR PP-OCRv5 mobile detection model by PaddlePaddle, Apache-2.0. Used unmodified.
+
+How the changed files were made: android/scripts/quantize/ in the Plainpage source repository.
+The full Apache-2.0 licence text is in assets/licenses/apache-2.0.txt.

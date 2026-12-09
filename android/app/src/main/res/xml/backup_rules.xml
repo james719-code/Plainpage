@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scans are private: keep them out of cloud backup (API 23-30). -->
+<full-backup-content>
+    <exclude domain="file" path="docs/" />
+    <exclude domain="file" path="trash/" />
+</full-backup-content>

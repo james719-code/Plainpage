@@ -1,0 +1,93 @@
+# Builds signed APKs and publishes them as a GitHub Release when a version tag is pushed:
+#   git tag v1.0.0 && git push origin v1.0.0
+#
+# Repository secrets (Settings → Secrets and variables → Actions):
+#   KEYSTORE_B64     base64 of your release keystore (base64 -w0 release.jks)
+#   STORE_PASSWORD   keystore password
+#   KEY_ALIAS        key alias inside the keystore
+#   KEY_PASSWORD     key password
+#
+# Release assets (the download page links to these names, so keep them stable):
+#   Plainpage.apk          64-bit ARM: nearly every phone from the last decade
+#   Plainpage-32bit.apk    older 32-bit ARM phones
+#   Plainpage-x86_64.apk   Chromebooks and emulators
+#   SHA256SUMS.txt
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Fetch on-device models (pinned by SHA-256)
+        run: bash scripts/fetch_models.sh
+
+      - name: Decode signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then echo "::error::KEYSTORE_B64 secret is not set"; exit 1; fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+
+      - name: Test and build release APKs
+        env:
+          PLAINPAGE_KEYSTORE: ${{ runner.temp }}/release.jks
+          PLAINPAGE_STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          PLAINPAGE_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          PLAINPAGE_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          PLAINPAGE_VERSION_CODE: ${{ github.run_number }}
+        run: |
+          export PLAINPAGE_VERSION_NAME="${GITHUB_REF_NAME#v}"
+          chmod +x gradlew
+          ./gradlew --no-daemon testDebugUnitTest assembleRelease
+
+      - name: Collect assets
+        run: |
+          out=app/build/outputs/apk/release
+          mkdir -p "$RUNNER_TEMP/dist"
+          cp "$out/app-arm64-v8a-release.apk"   "$RUNNER_TEMP/dist/Plainpage.apk"
+          cp "$out/app-armeabi-v7a-release.apk" "$RUNNER_TEMP/dist/Plainpage-32bit.apk"
+          cp "$out/app-x86_64-release.apk"      "$RUNNER_TEMP/dist/Plainpage-x86_64.apk"
+          cd "$RUNNER_TEMP/dist"
+          sha256sum *.apk > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP/dist"
+          {
+            echo "## Downloads"
+            echo
+            echo "- **Plainpage.apk**: most phones (64-bit ARM)"
+            echo "- **Plainpage-32bit.apk**: older 32-bit phones"
+            echo "- **Plainpage-x86_64.apk**: Chromebooks and emulators"
+            echo
+            echo '### SHA-256'
+            echo '```'
+            cat SHA256SUMS.txt
+            echo '```'
+          } > notes.md
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "Plainpage ${GITHUB_REF_NAME#v}" \
+            --notes-file notes.md --generate-notes \
+            Plainpage.apk Plainpage-32bit.apk Plainpage-x86_64.apk SHA256SUMS.txt

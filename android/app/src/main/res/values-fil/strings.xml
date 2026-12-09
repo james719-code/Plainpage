@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Filipino. First draft: please have a native speaker review before release. -->
+<resources>
+    <string name="brand_tagline">Malinis na scan. Walang ads. Walang lumalabas sa telepono mo.</string>
+
+    <string name="action_back">Bumalik</string>
+    <string name="action_cancel">Kanselahin</string>
+    <string name="action_close">Isara</string>
+    <string name="action_copy">Kopyahin</string>
+    <string name="action_delete">Burahin</string>
+    <string name="action_import_photos">Mag-import ng larawan</string>
+    <string name="action_more">Iba pang opsyon</string>
+    <string name="action_open">Buksan</string>
+    <string name="action_rename">Palitan ang pangalan</string>
+    <string name="action_scan">Mag-scan</string>
+    <string name="action_share">Ibahagi</string>
+    <string name="action_share_pdf">Ibahagi bilang PDF</string>
+    <string name="action_undo">I-undo</string>
+    <string name="toggle_on">bukas</string>
+    <string name="toggle_off">sarado</string>
+
+    <plurals name="page_count">
+        <item quantity="one">%d pahina</item>
+        <item quantity="other">%d pahina</item>
+    </plurals>
+    <string name="page_n">Pahina %d</string>
+
+    <string name="welcome_1_title">Itutok sa pahina. Kusa itong kukuha.</string>
+    <string name="welcome_1_body">Itapat ang telepono sa anumang papel. Hahanapin ng Plainpage ang mga gilid at kukunan ito kapag hindi na gumagalaw.</string>
+    <string name="welcome_2_title">Pribado mula umpisa</string>
+    <string name="welcome_2_body">Walang pahintulot sa internet ang app. Walang ads, walang account, walang tracking. Nasa teleponong ito lang ang mga scan mo.</string>
+    <string name="welcome_3_title">Hanapin ang kahit anong salita</string>
+    <string name="welcome_3_body">Binabasa ang teksto sa mismong telepono mo, kaya puwede mong hanapin at kopyahin ang laman ng mga scan.</string>
+    <string name="welcome_skip">Laktawan</string>
+    <string name="welcome_next">Susunod</string>
+    <string name="welcome_start">Magsimulang mag-scan</string>
+    <string name="welcome_camera_note">Hihingi ang Plainpage ng pahintulot sa camera. Para lang ito sa pagkuha ng larawan ng pahina.</string>
+    <string name="welcome_page_of">Pahina %1$d ng %2$d</string>
+
+    <string name="lib_subtitle">Mga scan mo, nasa teleponong ito</string>
+    <string name="lib_search_hint">Hanapin sa pamagat at teksto</string>
+    <string name="lib_clear_search">Burahin ang hinahanap</string>
+    <string name="sort_recent">Pinakabago</string>
+    <string name="sort_name">Pangalan</string>
+    <string name="lib_sort_label">Palitan ang pagkakasunod</string>
+    <plurals name="lib_doc_count">
+        <item quantity="one">%d dokumento</item>
+        <item quantity="other">%d dokumento</item>
+    </plurals>
+    <plurals name="lib_found_count">
+        <item quantity="one">%d nahanap</item>
+        <item quantity="other">%d nahanap</item>
+    </plurals>
+    <string name="lib_empty_title">Wala pang na-scan</string>
+    <string name="lib_empty_body">Mag-scan ng papel gamit ang camera o mag-import ng larawan. Nasa teleponong ito lang ang lahat.</string>
+    <string name="lib_scan_first">I-scan ang unang pahina</string>
+    <string name="lib_nothing_title">Walang nahanap</string>
+    <string name="lib_nothing_body">Walang pamagat o teksto na tugma sa “%1$s”.</string>
+    <string name="lib_importing">Ini-import at inaayos ang mga pahina…</string>
+    <string name="import_detail">Hinahanap ang pahina, itinutuwid at nililinis</string>
+    <string name="import_page_of">Pahina %1$d sa %2$d</string>
+    <string name="lib_preparing_pdfs">Inihahanda ang PDF…</string>
+    <plurals name="lib_selected">
+        <item quantity="one">%d ang napili</item>
+        <item quantity="other">%d ang napili</item>
+    </plurals>
+    <string name="lib_clear_selection">Itigil ang pagpili</string>
+    <string name="lib_select_all">Piliin lahat</string>
+    <string name="lib_select">Piliin</string>
+    <string name="lib_toggle_select">Piliin o alisin sa pinili</string>
+    <string name="lib_open_doc">Buksan</string>
+    <string name="lib_state_selected">Napili</string>
+    <string name="lib_share_doc">Ibahagi ang “%1$s” bilang PDF</string>
+    <string name="lib_more_for">Iba pang opsyon para sa “%1$s”</string>
+    <plurals name="lib_delete_many_title">
+        <item quantity="one">Burahin ang %d dokumento?</item>
+        <item quantity="other">Burahin ang %d dokumento?</item>
+    </plurals>
+    <string name="lib_delete_many_body">Mabubura ang mga ito sa teleponong ito. Hindi na ito maibabalik.</string>
+
+    <string name="cam_title">Mag-scan</string>
+    <plurals name="cam_title_count">
+        <item quantity="one">%d pahina ang na-scan</item>
+        <item quantity="other">%d pahina ang na-scan</item>
+    </plurals>
+    <string name="cam_close">Isara ang camera</string>
+    <string name="cam_light">Ilaw</string>
+    <string name="cam_auto">Auto</string>
+    <string name="cam_import">Import</string>
+    <string name="cam_done">Tapos</string>
+    <plurals name="cam_done_label">
+        <item quantity="one">Tapos, %d pahina</item>
+        <item quantity="other">Tapos, %d pahina</item>
+    </plurals>
+    <string name="cam_take_photo">Kumuha ng larawan</string>
+    <string name="cam_mode_single">Isa-isa</string>
+    <string name="cam_mode_batch">Maramihan</string>
+    <string name="cam_status_capturing">Kinukunan na…</string>
+    <string name="cam_status_manual">Pindutin ang shutter. Hahanapin ang pahina pagkatapos.</string>
+    <string name="cam_status_looking">Naghahanap ng pahina…</string>
+    <string name="cam_status_found_tap">Nakita ang pahina. Pindutin ang shutter.</string>
+    <string name="cam_status_hold">Huwag gumalaw…</string>
+    <string name="cam_status_found">Nakita ang pahina</string>
+    <string name="cam_tip_title">Hayaan ang camera ang gumawa</string>
+    <string name="cam_tip_body">Itapat ang telepono sa ibabaw ng pahina. Huwag igalaw at ito na ang kukuha ng larawan.</string>
+    <string name="cam_tip_ok">Sige</string>
+    <string name="cam_progress_photo">Kinukunan na…</string>
+    <string name="cam_progress_photo_detail">Huwag munang gumalaw</string>
+    <string name="cam_progress_edges">Hinahanap ang pahina…</string>
+    <string name="cam_progress_edges_detail">Hinahanap ang apat na sulok ng papel</string>
+    <string name="cam_unavailable">Hindi mabuksan ang camera. Isara ang ibang camera app at subukang muli.</string>
+    <string name="cam_read_failed">Hindi mabasa ang larawan. Pakisubukang muli.</string>
+    <string name="cam_capture_failed">Hindi nakakuha ng larawan. Pakisubukang muli.</string>
+    <string name="cam_perm_title">Payagan ang camera para makapag-scan</string>
+    <string name="cam_perm_body">Ginagamit lang ng Plainpage ang camera para kunan ang mga pahina. Walang ina-upload.</string>
+    <string name="cam_perm_body_settings">Buksan ang camera para sa Plainpage sa settings ng telepono. Hindi lumalabas sa telepono ang mga larawan.</string>
+    <string name="cam_perm_allow">Payagan ang camera</string>
+    <string name="cam_perm_open_settings">Buksan ang settings</string>
+    <string name="cam_perm_import">Mag-import na lang ng larawan</string>
+
+    <string name="step_capture">Kunan</string>
+    <string name="step_edges">Hanapin</string>
+    <string name="step_adjust">Ayusin</string>
+    <string name="step_process">Linisin</string>
+
+    <string name="crop_title">Ayusin ang mga sulok</string>
+    <string name="crop_hint">I-drag ang bilog sa gilid ng papel</string>
+    <string name="crop_auto">Auto</string>
+    <string name="crop_finding">Hinahanap…</string>
+    <string name="crop_full">Buong larawan</string>
+    <string name="crop_reset">Ibalik</string>
+    <string name="crop_retake">Kunan ulit</string>
+    <string name="crop_keep">Gamitin ito</string>
+    <string name="crop_apply">Ilapat</string>
+    <string name="crop_processing">Nililinis ang pahina…</string>
+    <string name="crop_processing_detail">Inaayos, itinutuwid, tinatanggal ang anino at pinalilinaw ang teksto</string>
+
+    <string name="doc_add_pages">Magdagdag ng pahina</string>
+    <string name="doc_copy_all">Kopyahin lahat ng teksto</string>
+    <string name="doc_delete">Burahin ang dokumento</string>
+    <string name="doc_delete_title">Burahin ang dokumento?</string>
+    <plurals name="doc_delete_body">
+        <item quantity="one">Mabubura sa teleponong ito ang “%1$s” at ang %2$d pahina nito. Hindi na ito maibabalik.</item>
+        <item quantity="other">Mabubura sa teleponong ito ang “%1$s” at ang %2$d pahina nito. Hindi na ito maibabalik.</item>
+    </plurals>
+    <string name="doc_rename_title">Palitan ang pangalan</string>
+    <string name="doc_empty_title">Walang pahina</string>
+    <string name="doc_empty_body">Magdagdag ng pahina gamit ang camera o mula sa mga larawan mo.</string>
+    <string name="doc_export">I-export</string>
+    <string name="doc_open_page">Buksan ang pahina %d</string>
+    <string name="doc_page_deleted">Nabura ang pahina</string>
+    <string name="doc_reorder_hint">Pindutin nang matagal ang pahina at i-drag para ilipat</string>
+    <plurals name="doc_reading_text">
+        <item quantity="one">Binabasa ang teksto · %d pa</item>
+        <item quantity="other">Binabasa ang teksto · %d pa</item>
+    </plurals>
+    <string name="doc_text_ready">Handa na ang teksto</string>
+
+    <string name="export_title">I-export</string>
+    <string name="export_subtitle">Walang watermark, walang account. Ginagawa ang file sa teleponong ito.</string>
+    <string name="export_format">Format</string>
+    <string name="export_pdf">PDF</string>
+    <string name="export_jpg">Larawan</string>
+    <string name="export_page_size">Laki ng pahina</string>
+    <string name="export_quality">Kalidad</string>
+    <string name="export_summary_pdf">PDF · %1$s · %2$s</string>
+    <plurals name="export_summary_jpg">
+        <item quantity="one">%d larawan</item>
+        <item quantity="other">%d larawan</item>
+    </plurals>
+    <string name="export_searchable">nahahanap ang teksto</string>
+    <string name="export_jpg_where">Ise-save sa gallery sa Pictures/Plainpage</string>
+    <string name="export_save">I-save</string>
+    <string name="export_save_gallery">I-save sa Gallery</string>
+
+    <string name="page_of">Pahina %1$d ng %2$d</string>
+    <string name="page_previous">Nakaraang pahina</string>
+    <string name="page_next">Susunod na pahina</string>
+    <string name="page_move_earlier">Ilipat pauna</string>
+    <string name="page_move_later">Ilipat pahuli</string>
+    <string name="page_crop">I-crop</string>
+    <string name="page_rotate">Iikot</string>
+    <string name="page_text">Teksto</string>
+    <string name="page_save">I-save</string>
+    <string name="page_processing">Pinoproseso…</string>
+    <string name="text_title">Teksto sa pahinang ito</string>
+    <string name="text_subtitle">Binasa sa telepono mo · Latin na alpabeto</string>
+    <string name="text_reading">Binabasa ang teksto…</string>
+    <string name="text_unavailable">Hindi available ang pagbasa ng teksto sa device na ito.</string>
+    <string name="text_none">Walang nakitang teksto sa pahinang ito.</string>
+    <string name="clip_label">Na-scan na teksto</string>
+
+    <string name="filter_original">Orihinal</string>
+    <string name="filter_enhanced">Pinaganda</string>
+    <string name="filter_bold">Madiin</string>
+    <string name="filter_grayscale">Grayscale</string>
+    <string name="filter_bw">B&amp;W</string>
+    <string name="filter_original_detail">Ang larawan gaya ng pagkakuha, inayos</string>
+    <string name="filter_enhanced_detail">Walang anino, may kulay, natural ang teksto (pinakamainam sa karamihan)</string>
+    <string name="filter_bold_detail">Mas maitim at makapal na teksto, para sa malabong print at lapis</string>
+    <string name="filter_grayscale_detail">Kulay-abo, mas maliit na file</string>
+    <string name="filter_bw_detail">Malinaw na itim na teksto sa puti, parang photocopy</string>
+
+    <string name="size_fit">Sakto</string>
+    <string name="size_a4">A4</string>
+    <string name="size_letter">Letter</string>
+    <string name="quality_full">Buo</string>
+    <string name="quality_small">Mas maliit</string>
+    <string name="quality_full_detail">Pinakamalinaw, mas malaking file</string>
+    <string name="quality_small_detail">Bagay sa email at chat</string>
+    <string name="theme_system">Kapareho ng telepono</string>
+    <string name="theme_light">Maliwanag</string>
+    <string name="theme_dark">Madilim</string>
+
+    <plurals name="msg_saved_images">
+        <item quantity="one">Na-save ang %1$d larawan sa %2$s</item>
+        <item quantity="other">Na-save ang %1$d larawan sa %2$s</item>
+    </plurals>
+    <string name="msg_saved_file">Na-save ang %1$s</string>
+    <string name="msg_gallery_failed">Hindi ma-save sa gallery</string>
+    <string name="msg_storage_needed">Kailangan ng pahintulot sa storage para mag-save ng larawan sa bersyong ito ng Android</string>
+    <string name="msg_export_failed">Hindi natuloy ang pag-export. Pakisubukang muli.</string>
+    <string name="msg_save_failed">Hindi ma-save ang file</string>
+    <string name="msg_no_pdf_app">Walang app na makapagbukas ng PDF</string>
+    <string name="msg_text_copied">Nakopya ang teksto</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_scanning">Pag-scan</string>
+    <string name="settings_default_look">Default na itsura</string>
+    <string name="settings_live">Live na balangkas ng pahina</string>
+    <string name="settings_live_on">Ipinapakita ang pahina sa camera habang itinututok</string>
+    <string name="settings_live_off">Simpleng camera; hahanapin ang pahina pagkakuha</string>
+    <string name="settings_auto">Kusang pagkuha</string>
+    <string name="settings_auto_detail">Kukunan kapag hindi na gumagalaw ang pahina</string>
+    <string name="settings_straighten">Kusang pag-ayos</string>
+    <string name="settings_straighten_detail">Itinatayo ang patagilid o baligtad na pahina at pinapantay ang nakahilig na teksto</string>
+    <string name="settings_batch">Maramihang pag-scan</string>
+    <string name="settings_batch_detail">Tuloy-tuloy na mag-scan nang hindi sinusuri ang bawat pahina</string>
+    <string name="settings_pdf">PDF</string>
+    <string name="settings_page_size">Laki ng pahina</string>
+    <string name="settings_quality">Kalidad</string>
+    <string name="settings_appearance">Itsura</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_language">Wika ng app</string>
+    <string name="settings_language_detail">English o Filipino</string>
+    <string name="settings_language_follow">Sumusunod sa wika ng telepono</string>
+    <string name="settings_help">Tulong</string>
+    <string name="settings_tour">Ipakita ang welcome tour</string>
+    <string name="settings_tour_detail">Isang minutong pagpapakilala sa Plainpage</string>
+    <string name="settings_tip">Ipakita ulit ang tip sa camera</string>
+    <string name="settings_tip_detail">Ang paalalang “huwag gumalaw” sa camera</string>
+    <string name="settings_tip_done">Lalabas ang tip sa susunod mong pag-scan</string>
+    <string name="settings_about">Tungkol dito</string>
+    <string name="settings_about_detail">Bersyon %1$s · privacy · credits</string>
+
+    <string name="about_title_app">Tungkol sa Plainpage</string>
+    <string name="about_version">Bersyon %1$s (%2$d)</string>
+    <string name="about_tag_offline">Gumagana offline</string>
+    <string name="about_tag_open">Open source</string>
+    <string name="about_tag_ondevice">Nasa telepono</string>
+    <string name="about_privacy">Privacy</string>
+    <string name="about_promise_offline">Walang pahintulot sa internet</string>
+    <string name="about_promise_offline_detail">Hindi makakapag-online ang app, kaya wala itong maa-upload. Pati ang telemetry ng isang library ay tinanggal.</string>
+    <string name="about_promise_ads">Walang ads, account o tracker</string>
+    <string name="about_promise_ads_detail">Walang sign-up, walang watermark, walang bayad.</string>
+    <string name="about_promise_camera">Isang pahintulot lang: ang camera</string>
+    <string name="about_promise_camera_detail">Para lang sa pagkuha ng larawan ng pahina.</string>
+    <string name="about_promise_ocr">Binabasa ang teksto sa telepono mo</string>
+    <string name="about_promise_ocr_detail">Gumagana ang paghahanap at pagkopya nang hindi ipinapadala ang mga pahina.</string>
+    <string name="about_models">Mga AI model sa device</string>
+    <string name="about_models_intro">Tatlong maliit na open-source na model ang gumagawa ng matatalinong bahagi. Tumatakbo ang mga ito sa telepono mo gamit ang ONNX Runtime at hindi kailanman nag-iinternet.</string>
+    <string name="about_model_corners">Hinahanap ang apat na sulok ng pahina</string>
+    <string name="about_model_lines">Hinahanap ang mga linya ng teksto</string>
+    <string name="about_model_read">Binabasa ang mga salita</string>
+    <string name="about_inhouse">Ginawa para sa Plainpage</string>
+    <string name="about_inhouse_intro">Ang iba ay simpleng image processing na isinulat para sa app na ito, walang dagdag na library.</string>
+    <string name="about_tech_flatten">Ginagawang tuwid na pahina ang larawan</string>
+    <string name="about_tech_corners">Sinusuri ang mga sulok laban sa gilid ng papel</string>
+    <string name="about_tech_straighten">Itinatayo ang patagilid at baligtad na pahina</string>
+    <string name="about_tech_enhance">Tinatanggal ang anino at pinapantay ang papel</string>
+    <string name="about_tech_bw">Gumagawa ng malinaw na itim-at-puting pahina</string>
+    <string name="about_tech_steady">Pinapanatiling steady ang live na balangkas</string>
+    <string name="about_tech_pdf">Gumagawa ng PDF na nahahanap ang teksto</string>
+    <string name="about_libraries">Open-source na software</string>
+    <string name="about_lib_onnx">Nagpapatakbo ng mga AI model sa telepono</string>
+    <string name="about_lib_compose">Ang mga screen at kontrol ng app</string>
+    <string name="about_lib_camerax">Ang camera</string>
+    <string name="about_lib_androidx">Mga pangunahing bahagi ng app at oryentasyon ng larawan</string>
+    <string name="about_lib_kotlin">Programming language</string>
+    <string name="about_read_licence">Basahin ang lisensya</string>
+    <string name="about_footer">Pinaliit sa 8-bit na numero (int8) ang mga model ng sulok at ng pagbasa ng teksto para bumilis; wala nang ibang binago sa mga ito. Ginagamit ang lahat ng model ayon sa kanilang lisensya. Salamat sa lahat ng gumagawa ng open-source na software.</string>
+</resources>
